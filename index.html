@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Seu espaço para organizar músicas e playlists.">
+  <title>musica — seu som, seu espaço</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Página inicial"><span class="brand-mark">♫</span> musica<span class="brand-dot">.</span></a>
+      <p class="nav-label">MENU</p>
+      <nav>
+        <button class="nav-item active" data-view="home"><span>⌂</span> Início</button>
+        <button class="nav-item" data-view="library"><span>▤</span> Minha biblioteca</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="playlist-heading"><p class="nav-label">SUAS PLAYLISTS</p><button id="add-playlist" class="icon-button" aria-label="Criar playlist">＋</button></div>
+      <div id="playlist-list" class="playlist-list"></div>
+      <div class="sidebar-note"><span class="note-icon">✦</span><p><strong>Seu espaço, seu som.</strong><br>Organize suas faixas favoritas em um só lugar.</p></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar uma música ou artista..." aria-label="Buscar músicas"></div>
+        <div class="profile"><span class="profile-avatar">M</span><span>Minha música</span></div>
+      </header>
+
+      <section id="home-view" class="view">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow">SEU UNIVERSO MUSICAL</span><h1>O som que<br><em>combina com você.</em></h1><p>Reúna suas músicas favoritas, crie playlists e aproveite cada momento no seu ritmo.</p><button class="primary-button" id="explore-button">Explorar biblioteca <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-disc"><div class="disc-center">♫</div></div><span class="floating-note note-one">♪</span><span class="floating-note note-two">♫</span><span class="art-caption">PLAY YOUR<br>OWN WAY</span></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">PARA COMEÇAR</span><h2>Uma seleção especial</h2></div><span class="muted">Demonstração</span></div>
+        <div id="track-grid" class="track-grid"></div>
+        <div class="section-heading playlist-section-heading"><div><span class="eyebrow">DO SEU JEITO</span><h2>Suas playlists</h2></div><button class="text-button" id="new-playlist-inline">＋ Nova playlist</button></div>
+        <div id="playlist-cards" class="playlist-cards"></div>
+      </section>
+
+      <section id="library-view" class="view hidden">
+        <div class="page-heading"><span class="eyebrow">COLEÇÃO PESSOAL</span><h1>Minha biblioteca</h1><p>Suas faixas e descobertas em um só lugar.</p></div>
+        <div class="library-toolbar"><h2>Todas as músicas</h2><span id="track-count" class="muted"></span></div>
+        <div id="library-tracks" class="library-tracks"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player">
+    <div class="now-playing"><div id="current-cover" class="mini-cover">♫</div><div><strong id="current-title">Escolha uma música</strong><span id="current-artist">Sua próxima favorita está aqui</span></div></div>
+    <div class="player-controls"><div class="control-buttons"><button id="prev-track" aria-label="Faixa anterior">↶</button><button id="play-toggle" class="play-button" aria-label="Reproduzir">▶</button><button id="next-track" aria-label="Próxima faixa">↷</button></div><div class="progress-row"><span id="current-time">0:00</span><input id="progress" type="range" min="0" max="100" value="0" aria-label="Progresso da música"><span id="duration">0:00</span></div></div>
+    <div class="player-extra"><span>♫</span><span id="player-status">Pronto para tocar</span></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
